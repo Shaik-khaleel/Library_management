@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Library Management System - Secure Login Portal">
+    <title>Library Management - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Gradient Background -->
+    <div class="gradient-bg"></div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="glass-card login-card">
+            <!-- Login Header -->
+            <div class="login-header">
+                <h1>📚 Library Portal</h1>
+                <p>Welcome back! Please login to continue</p>
+            </div>
+
+            <!-- Login Form -->
+            <form action="homepage.html" method="get">
+                <!-- Username Field with Floating Label -->
+                <div class="form-group floating-label">
+                    <input type="text" id="username" name="username" class="form-input" placeholder=" " required>
+                    <label for="username">Username</label>
+                </div>
+
+                <!-- Password Field with Floating Label -->
+                <div class="form-group floating-label">
+                    <input type="password" id="password" name="password" class="form-input" placeholder=" " required>
+                    <label for="password">Password</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary btn-full">
+                    Login to Dashboard
+                </button>
+            </form>
+
+            <!-- Additional Info -->
+            <div class="text-center mt-3">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Secure access to library management system
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Library Management System - Book Assignment and Returns">
+    <title>Library Management - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Gradient Background -->
+    <div class="gradient-bg"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">📚 Library Management</div>
+            <ul class="navbar-nav">
+                <li><a href="#assign-book" class="nav-link active">Assign Book</a></li>
+                <li><a href="#return-book" class="nav-link">Return Book</a></li>
+                <li><a href="statistics.html" class="nav-link">Statistics</a></li>
+                <li><a href="index.html" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Homepage Container -->
+    <div class="homepage-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Library Dashboard</h1>
+            <p>Manage book assignments and returns efficiently</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <a href="#assign-book" class="tab-link">📖 Assign Book</a>
+            <a href="#return-book" class="tab-link">🔄 Return Book</a>
+        </div>
+
+        <!-- Assign Book Form Section -->
+        <section id="assign-book" class="form-section">
+            <div class="glass-card form-card">
+                <h2 class="form-title">📖 Assign Book to Student</h2>
+
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-id">Book ID</label>
+                            <input type="text" id="book-id" name="book-id" class="form-input"
+                                placeholder="Enter book ID (e.g., BK001)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-type">Book Type</label>
+                            <select id="book-type" name="book-type" class="form-select" required>
+                                <option value="">Select book type</option>
+                                <option value="fiction">Fiction</option>
+                                <option value="non-fiction">Non-Fiction</option>
+                                <option value="reference">Reference</option>
+                                <option value="textbook">Textbook</option>
+                                <option value="magazine">Magazine</option>
+                                <option value="journal">Journal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-name">Book Name</label>
+                            <input type="text" id="book-name" name="book-name" class="form-input"
+                                placeholder="Enter book name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-name-assign">Student Name</label>
+                            <input type="text" id="student-name-assign" name="student-name" class="form-input"
+                                placeholder="Enter student name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-id-assign">Student ID</label>
+                            <input type="text" id="student-id-assign" name="student-id" class="form-input"
+                                placeholder="Enter student ID (e.g., ST001)" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taken-date">Current Taken Book Date</label>
+                            <input type="date" id="taken-date" name="taken-date" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>ℹ️ Important Information</h4>
+                        <p>Books must be returned within 7 days. Late returns will incur a penalty fee.</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Assign Book to Student
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Return Book Form Section -->
+        <section id="return-book" class="form-section">
+            <div class="glass-card form-card">
+                <h2 class="form-title">🔄 Return Book</h2>
+
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="return-book-name">Book Name</label>
+                            <input type="text" id="return-book-name" name="book-name" class="form-input"
+                                placeholder="Enter book name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-name-return">Student Name</label>
+                            <input type="text" id="student-name-return" name="student-name" class="form-input"
+                                placeholder="Enter student name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-id-return">Student ID</label>
+                            <input type="text" id="student-id-return" name="student-id" class="form-input"
+                                placeholder="Enter student ID (e.g., ST001)" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date-taken">Date Book Was Taken</label>
+                            <input type="date" id="date-taken" name="date-taken" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date-returned">Date Book Returned</label>
+                            <input type="date" id="date-returned" name="date-returned" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <!-- Penalty Information -->
+                    <div class="warning-box">
+                        <h4>⚠️ Penalty Calculation</h4>
+                        <p><strong>7-Day Return Policy:</strong> Books must be returned within 7 days of the taken date.
+                        </p>
+                        <p><strong>Penalty:</strong> If the book is returned after 7 days, a penalty fee will be
+                            applied.</p>
+                        <p><strong>Calculation:</strong> Compare the "Date Taken" and "Date Returned" fields. If the
+                            difference exceeds 7 days, penalty applies.</p>
+                    </div>
+
+                    <!-- Penalty Payment Radio Buttons -->
+                    <div class="form-group">
+                        <label>Penalty Payment Status</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="penalty-yes" name="penalty-payment" value="yes">
+                                <label for="penalty-yes">Yes - Penalty Paid</label>
+                            </div>
+
+                            <div class="radio-option">
+                                <input type="radio" id="penalty-no" name="penalty-payment" value="no" checked>
+                                <label for="penalty-no">No - Penalty Not Paid</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-full">
+                        Process Book Return
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Library Management System - Form Submission Handler
+
+        // Get all forms
+        const assignForm = document.querySelector('#assign-book form');
+        const returnForm = document.querySelector('#return-book form');
+
+        // Handle Assign Book Form Submission
+        assignForm.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent default form submission
+
+            // Get form data
+            const formData = {
+                id: Date.now(), // Unique ID
+                bookId: document.getElementById('book-id').value,
+                bookType: document.getElementById('book-type').value,
+                bookName: document.getElementById('book-name').value,
+                studentName: document.getElementById('student-name-assign').value,
+                studentId: document.getElementById('student-id-assign').value,
+                dateTaken: document.getElementById('taken-date').value,
+                dateReturned: null,
+                status: 'assigned',
+                penaltyPaid: null
+            };
+
+            // Get existing records from localStorage
+            let records = JSON.parse(localStorage.getItem('libraryRecords')) || [];
+
+            // Add new record
+            records.push(formData);
+
+            // Save to localStorage
+            localStorage.setItem('libraryRecords', JSON.stringify(records));
+
+            // Show success message
+            alert('✅ Book assigned successfully!\n\nStudent: ' + formData.studentName + '\nBook: ' + formData.bookName + '\nDate: ' + formData.dateTaken);
+
+            // Reset form
+            assignForm.reset();
+        });
+
+        // Handle Return Book Form Submission
+        returnForm.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent default form submission
+
+            // Get form data
+            const bookName = document.getElementById('return-book-name').value;
+            const studentName = document.getElementById('student-name-return').value;
+            const studentId = document.getElementById('student-id-return').value;
+            const dateTaken = document.getElementById('date-taken').value;
+            const dateReturned = document.getElementById('date-returned').value;
+            const penaltyPaid = document.querySelector('input[name="penalty-payment"]:checked').value;
+
+            // Get existing records
+            let records = JSON.parse(localStorage.getItem('libraryRecords')) || [];
+
+            // Find matching assigned record
+            const recordIndex = records.findIndex(r =>
+                r.studentId === studentId &&
+                r.bookName === bookName &&
+                r.status === 'assigned'
+            );
+
+            if (recordIndex !== -1) {
+                // Update existing record
+                records[recordIndex].dateReturned = dateReturned;
+                records[recordIndex].status = 'returned';
+                records[recordIndex].penaltyPaid = penaltyPaid;
+            } else {
+                // Create new return record (if book wasn't assigned through the system)
+                records.push({
+                    id: Date.now(),
+                    bookId: 'N/A',
+                    bookType: 'N/A',
+                    bookName: bookName,
+                    studentName: studentName,
+                    studentId: studentId,
+                    dateTaken: dateTaken,
+                    dateReturned: dateReturned,
+                    status: 'returned',
+                    penaltyPaid: penaltyPaid
+                });
+            }
+
+            // Save to localStorage
+            localStorage.setItem('libraryRecords', JSON.stringify(records));
+
+            // Show success message
+            alert('✅ Book returned successfully!\n\nStudent: ' + studentName + '\nBook: ' + bookName + '\nReturned: ' + dateReturned);
+
+            // Reset form
+            returnForm.reset();
+        });
+    </script>
+</body>
+
+</html>

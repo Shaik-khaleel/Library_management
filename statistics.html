@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Library Management System - Statistics Dashboard">
+    <title>Library Management - Statistics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Gradient Background -->
+    <div class="gradient-bg"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">📚 Library Management</div>
+            <ul class="navbar-nav">
+                <li><a href="homepage.html#assign-book" class="nav-link">Assign Book</a></li>
+                <li><a href="homepage.html#return-book" class="nav-link">Return Book</a></li>
+                <li><a href="statistics.html" class="nav-link active">Statistics</a></li>
+                <li><a href="index.html" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Statistics Container -->
+    <div class="homepage-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>📊 Library Statistics</h1>
+            <p>Track book assignments, returns, and penalty payments</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="stats-summary">
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="total-assigned">0</h3>
+                    <p class="stat-label">Books Assigned</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="total-returned">0</h3>
+                    <p class="stat-label">Books Returned</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="total-penalties">0</h3>
+                    <p class="stat-label">Penalties Paid</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="currently-assigned">0</h3>
+                    <p class="stat-label">Currently Assigned</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Table -->
+        <div class="glass-card table-card">
+            <h2 class="form-title">📋 Detailed Transaction Records</h2>
+
+            <div class="table-container">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Book Name</th>
+                            <th>Date Taken</th>
+                            <th>Date Returned</th>
+                            <th>Days Held</th>
+                            <th>Penalty Status</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-tbody">
+                        <!-- Data will be populated by JavaScript -->
+                        <tr id="no-data-row">
+                            <td colspan="8" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+                                <div style="font-size: 1.2rem; font-weight: 600;">No records found</div>
+                                <div style="font-size: 0.9rem; margin-top: 0.5rem;">Start by assigning books to students
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Legend -->
+            <div class="table-legend">
+                <h4>📌 Legend</h4>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="badge badge-assigned">Assigned</span>
+                        <span>Book currently with student</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="badge badge-returned">Returned</span>
+                        <span>Book has been returned</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="badge badge-paid">Paid</span>
+                        <span>Penalty fee paid (late return)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="badge badge-unpaid">Not Paid</span>
+                        <span>Penalty fee pending</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="badge badge-success">N/A</span>
+                        <span>No penalty (returned on time)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Library Management System - Statistics Display
+
+        // Function to calculate days between two dates
+        function calculateDays(dateTaken, dateReturned) {
+            if (!dateReturned) {
+                // Calculate days from taken date to today
+                const taken = new Date(dateTaken);
+                const today = new Date();
+                const diffTime = Math.abs(today - taken);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays;
+            }
+
+            const taken = new Date(dateTaken);
+            const returned = new Date(dateReturned);
+            const diffTime = Math.abs(returned - taken);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        // Function to determine penalty status
+        function getPenaltyStatus(daysHeld, penaltyPaid, status) {
+            if (status === 'assigned') {
+                // Book is still assigned
+                if (daysHeld > 7) {
+                    return { text: 'Not Paid', class: 'badge-unpaid' };
+                } else {
+                    return { text: 'N/A', class: 'badge-success' };
+                }
+            } else {
+                // Book has been returned
+                if (daysHeld > 7) {
+                    if (penaltyPaid === 'yes') {
+                        return { text: 'Paid', class: 'badge-paid' };
+                    } else {
+                        return { text: 'Not Paid', class: 'badge-unpaid' };
+                    }
+                } else {
+                    return { text: 'N/A', class: 'badge-success' };
+                }
+            }
+        }
+
+        // Function to load and display statistics
+        function loadStatistics() {
+            // Get records from localStorage
+            const records = JSON.parse(localStorage.getItem('libraryRecords')) || [];
+
+            // Calculate summary statistics
+            const totalAssigned = records.length;
+            const totalReturned = records.filter(r => r.status === 'returned').length;
+            const currentlyAssigned = records.filter(r => r.status === 'assigned').length;
+            const totalPenalties = records.filter(r => r.penaltyPaid === 'yes').length;
+
+            // Update summary cards
+            document.getElementById('total-assigned').textContent = totalAssigned;
+            document.getElementById('total-returned').textContent = totalReturned;
+            document.getElementById('currently-assigned').textContent = currentlyAssigned;
+            document.getElementById('total-penalties').textContent = totalPenalties;
+
+            // Get table body
+            const tbody = document.getElementById('records-tbody');
+            const noDataRow = document.getElementById('no-data-row');
+
+            // Clear existing rows except no-data row
+            tbody.innerHTML = '';
+
+            if (records.length === 0) {
+                // Show no data message
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+                            <div style="font-size: 1.2rem; font-weight: 600;">No records found</div>
+                            <div style="font-size: 0.9rem; margin-top: 0.5rem;">Start by assigning books to students</div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                // Populate table with records
+                records.forEach(record => {
+                    const daysHeld = calculateDays(record.dateTaken, record.dateReturned);
+                    const penaltyStatus = getPenaltyStatus(daysHeld, record.penaltyPaid, record.status);
+
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${record.studentId}</td>
+                        <td>${record.studentName}</td>
+                        <td>${record.bookName}</td>
+                        <td>${record.dateTaken}</td>
+                        <td>${record.dateReturned || '-'}</td>
+                        <td>${daysHeld}</td>
+                        <td><span class="badge ${penaltyStatus.class}">${penaltyStatus.text}</span></td>
+                        <td><span class="badge ${record.status === 'assigned' ? 'badge-assigned' : 'badge-returned'}">${record.status === 'assigned' ? 'Assigned' : 'Returned'}</span></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+        }
+
+        // Load statistics when page loads
+        window.addEventListener('DOMContentLoaded', loadStatistics);
+    </script>
+</body>
+
+</html>
